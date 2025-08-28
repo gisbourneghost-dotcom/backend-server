@@ -1,0 +1,108 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Admin - Glam Store Tanzania</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    /* Add some basic styling */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    input, textarea, button {
+      padding: 10px;
+      margin: 5px 0;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    button {
+      background: #3498db;
+      color: white;
+      border: none;
+      cursor: pointer;
+      padding: 12px;
+    }
+    button:hover {
+      background: #2980b9;
+    }
+    .product-item:hover {
+      background: #f9f9f9;
+    }
+    .button-group {
+      display: flex;
+      gap: 10px;
+      margin: 15px 0;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h2>Glam Inventory-Admin Panel</h2>
+
+    <!-- Login Section -->
+    <div id="loginDiv">
+      <h3>Admin Login</h3>
+      <input id="adminPass" type="password" placeholder="Enter admin password">
+      <button id="loginBtn">Login</button>
+      <p id="loginMsg" style="color: #e74c3c;"></p>
+    </div>
+
+    <!-- Admin Interface -->
+    <div id="adminUI" style="display:none;">
+      <div class="button-group">
+        <button id="refreshBtn">?? Refresh Products</button>
+        <button id="addNewBtn" style="background: #27ae60;">? Add New Product</button>
+      </div>
+
+      <h3>Product List</h3>
+      <div id="productList"></div>
+
+      <hr style="margin: 30px 0;">
+
+      <h3 id="formTitle">? Add New Product</h3>
+      <form id="productForm">
+        <input name="id" id="prodId" type="hidden">
+        
+        <label>Product Name *</label>
+        <input id="prodName" name="name" required placeholder="e.g., Maasai Blanket">
+        
+        <label>Brand</label>
+        <input id="prodBrand" name="brand" placeholder="e.g., Maasai Crafts">
+        
+        <label>Size</label>
+        <input id="prodSize" name="size" placeholder="e.g., Medium, 2m x 1.5m">
+        
+        <label>Price (TZS) *</label>
+        <input id="prodPrice" name="price" type="number" required placeholder="45000">
+        
+        <label>Description</label>
+        <textarea id="prodDesc" name="description" rows="3" placeholder="Product description..."></textarea>
+        
+        <label>Product Image</label>
+        <input id="prodImageFile" type="file" accept="image/*">
+        <small style="color: #666;">Or paste image URL below</small>
+        
+        <input id="prodImageUrl" name="imageUrl" placeholder="https://example.com/image.jpg">
+        
+        <button type="submit" style="background: #27ae60;">?? Save Product</button>
+        <button type="button" onclick="resetForm()" style="background: #95a5a6;">? Cancel Edit</button>
+      </form>
+    </div>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>
