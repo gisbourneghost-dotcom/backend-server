@@ -56,7 +56,7 @@ app.use(express.json());      // parse JSON bodies
 app.use(express.urlencoded({ extended: true }));
 
 // Serve frontend files (public folder)
-app.use(express.static(path.join(__dirname, 'public')));
+//app.use(express.static(path.join(__dirname, 'public')));
 
 // --- Simple admin check middleware
 function checkAdmin(req, res, next) {
@@ -173,4 +173,5 @@ app.get('*', (req, res) => {
 // --- Start server
 app.listen(PORT, () => {
   console.log(`?? Server running on http://localhost:${PORT}`);
+
 });
